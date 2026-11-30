@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe "Boards slideshows", type: :system do
+RSpec.describe "Boards slideshows" do
   fab!(:owner, :user)
   fab!(:reader, :user)
   fab!(:read_group, :group)
@@ -34,7 +34,7 @@ RSpec.describe "Boards slideshows", type: :system do
 
     find(".boards-slideshow__next").click
     expect(page).to have_css(".boards-slideshow__slide-title", text: second_topic.title)
-    find(".boards-slideshow__next").send_keys(:arrow_left)
+    find(".boards-slideshow__next").send_keys(:left)
     expect(page).to have_css(".boards-slideshow__slide-title", text: first_topic.title)
 
     find(".boards-slideshow__open-topic").click
@@ -50,7 +50,8 @@ RSpec.describe "Boards slideshows", type: :system do
       permission: "view",
       groups: [read_group],
     )
-    private_topic = Fabricate(:topic, category: Fabricate(:private_category, group: Fabricate(:group)))
+    private_topic =
+      Fabricate(:topic, category: Fabricate(:private_category, group: Fabricate(:group)))
     Fabricate(:boards_topic_card, board:, column:, topic: private_topic, position: 1)
     DiscourseBoardsSlideshow::SlideshowColumn.create!(column:)
 

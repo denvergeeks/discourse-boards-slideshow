@@ -6,23 +6,25 @@ module DiscourseBoardsSlideshow
 
     def index
       can_manage = guardian.can_manage_board?(@board)
-      enabled_ids = SlideshowColumn.where(column_id: @board.columns.select(:id)).pluck(:column_id).to_set
+      enabled_ids =
+        SlideshowColumn.where(column_id: @board.columns.select(:id)).pluck(:column_id).to_set
 
       columns =
         @board.columns.filter_map do |column|
           enabled = enabled_ids.include?(column.id)
-          next unless can_manage || (column.priority? && enabled)
+          eligible = column.priority?
+          available = eligible && enabled
+          next unless can_manage || available
 
-          {
-            id: column.id,
-            title: column.unicode_title,
-            eligible: column.priority?,
-            enabled:,
-          }
+          { id: column.id, title: column.unicode_title, eligible:, enabled: }
         end
 
       render json: {
-               board: { id: @board.id, slug: @board.slug, title: @board.unicode_name },
+               board: {
+                 id: @board.id,
+                 slug: @board.slug,
+                 title: @board.unicode_name,
+               },
                columns:,
                can_manage:,
              }

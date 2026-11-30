@@ -3,12 +3,11 @@
 class CreateBoardsSlideshowColumns < ActiveRecord::Migration[8.1]
   def change
     create_table :boards_slideshow_columns do |t|
-      # Boards retained this table name when moving from Kanban into core.
-      t.references :column,
-                   null: false,
-                   index: { unique: true },
-                   foreign_key: { to_table: :discourse_kanban_columns, on_delete: :cascade }
+      t.bigint :column_id, null: false
       t.timestamps
+      t.index :column_id, unique: true
+      # Boards retained this table name when moving from Kanban into core.
+      t.foreign_key :discourse_kanban_columns, column: :column_id, on_delete: :cascade
     end
   end
 end

@@ -84,14 +84,17 @@ RSpec.describe DiscourseBoardsSlideshow::ColumnsController do
     expect(response.status).to eq(403)
 
     get "/boards-slideshow/#{board.id}/#{priority.id}"
-    expect(response.status).to eq(403)
+    expect(response.body).to include(I18n.t("page_forbidden.title"))
+    expect(response.body).not_to include(priority.title)
   end
 
   it "does not accept a column belonging to another board" do
     foreign_column = Fabricate(:boards_column)
     sign_in(owner)
     put "/boards-slideshow/api/boards/#{board.id}/columns/#{foreign_column.id}.json",
-        params: { enabled: true }
+        params: {
+          enabled: true,
+        }
     expect(response.status).to eq(404)
     expect(flags.where(column: foreign_column)).not_to exist
   end

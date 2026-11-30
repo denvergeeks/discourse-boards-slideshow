@@ -44,7 +44,9 @@ export default class BoardsSlideshowSettings extends Component {
         this.overrides = { ...this.overrides, [column.id]: enabled };
       }
     } catch (error) {
-      popupAjaxError(error);
+      if (!this.isDestroying) {
+        popupAjaxError(error);
+      }
     } finally {
       if (!this.isDestroying) {
         this.saving = false;
@@ -94,9 +96,9 @@ export default class BoardsSlideshowSettings extends Component {
                   </span>
                   {{#if column.canToggle}}
                     <DButton
+                      aria-disabled={{this.saving}}
                       class="btn-default boards-slideshow__toggle"
                       @action={{fn this.toggle column}}
-                      @disabled={{this.saving}}
                       @translatedLabel={{column.toggleLabel}}
                     />
                   {{/if}}
