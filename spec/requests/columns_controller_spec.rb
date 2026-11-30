@@ -83,8 +83,12 @@ RSpec.describe DiscourseBoardsSlideshow::ColumnsController do
     get settings_url
     expect(response.status).to eq(403)
 
-    get "/boards-slideshow/#{board.id}/#{priority.id}"
-    expect(response.body).to include(I18n.t("page_forbidden.title"))
+    page_url = "/boards-slideshow/#{board.id}/#{priority.id}"
+    get page_url, as: :json
+    expect(response.status).to eq(403)
+
+    get page_url
+    expect(response.body).not_to include(board.name)
     expect(response.body).not_to include(priority.title)
   end
 
