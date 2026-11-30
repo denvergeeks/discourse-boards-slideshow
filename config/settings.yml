@@ -1,0 +1,9 @@
+plugins:
+  boards_slideshow_enabled:
+    default: false
+    client: true
+  boards_slideshow_autoplay_seconds:
+    default: 8
+    min: 3
+    max: 120
+    client: true

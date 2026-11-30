@@ -1,0 +1,7 @@
+en:
+  site_settings:
+    boards_slideshow_enabled: "Enable slideshow decks for Priority-sorted columns in Discourse Boards."
+    boards_slideshow_autoplay_seconds: "Seconds per slide when a viewer starts autoplay."
+  boards_slideshow:
+    errors:
+      priority_required: "Set this column’s sort to Priority before enabling its slideshow."
